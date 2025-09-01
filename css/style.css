@@ -1,0 +1,125 @@
+:root{
+  --bg:#0f172a; --text:#e2e8f0; --muted:#94a3b8; --accent:#22d3ee;
+  --card:#111827; --stroke:#1f2937; --radius:14px; --shadow:0 10px 30px rgba(0,0,0,.25);
+  --space:clamp(16px,2vw,24px);
+}
+
+*{box-sizing:border-box; margin:0; padding:0; }
+html{scroll-behavior: smooth;}
+body{
+  font: 16px/1.75 "inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text); background: var(--bg);
+}
+a{color:var(--accent); text-decoration:none;}
+.container{width: min(1100px,92%); margin: auto; padding: calc(var(--space)*2) 0}
+.section-title{
+  font-weight: 700; letter-spacing: 5px; margin-bottom: var(--space);;
+  font-size: clamp(22px,3vw,32px);
+}
+p{color: var(--text); opacity: .95;}
+
+.sobre {
+  display: flex;
+  align-items: center;
+  gap: 40px; 
+}
+
+.sobre .foto img {
+  max-width: 220px;
+  border-radius: var(--radius);
+  border: 1px solid var(--stroke);
+}
+
+@media (max-width: 650px) {
+  .sobre {
+    flex-direction: column;
+    text-align: center;
+    margin-top: 12px;
+  }
+}
+
+
+/* ------ FORMAÇÃO ------- */
+.formacao-card h2{
+  margin-bottom: 10px;
+  color: var(--accent);
+}
+
+/* ------ PORTFÓLIO ------- */
+
+.projeto-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-bottom: 1px solid var(--stroke);
+}
+
+.projeto-card .card-body{
+  padding: 16px;
+}
+.projeto-card h2{
+  margin-bottom: 8px;
+  color: var(--accent);
+}
+.projeto-card .btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 14px;
+  background: var(--accent);
+  color: #001018;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform .2s ease, background .2s ease;
+}
+.projeto-card .btn:hover {
+  transform: scale(1.05);
+  background: #00c4d6;
+}
+.experiencia-card h2 {
+  color: #facc15; 
+}
+
+
+/* ------ CABEÇALHO FIXO ------- */
+.header{
+ position: sticky; top:0; z-index: 50; background: rgba(15, 23, 42,.85); 
+ backdrop-filter:blur(8px); border-bottom: 1px solid var(--stroke);
+} 
+
+.nav{display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 64px;}
+.brand{font-weight: 800; letter-spacing:.5px;}
+.menu{display: flex; gap: 22px;}
+.menu a{color: var(--text); opacity: .9; padding: 8px 10px; border-radius: 10px;} 
+.menu a:hover, .menu a[aria-current="page"] {background: var(--stroke)}
+
+/* ------ LAYOUTS UTILITÁRIOS ------ */
+  .card{
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+    
+
+  .card:hover{transform: translateY(-4px);border-color: var(--accent)}
+
+  /* ------ FORMULÁRIO ------ */
+form{display: grid; gap: 14px; }
+label{font-size: .95rem; color: var(--muted);
+}
+input, textarea{
+  width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--stroke);
+  background:#0b1220; color: var(--text); outline: none; transition: border-color .2s ease;
+}
+input:focus, textarea:focus{outline: none; border-color: var(--accent);}
+button{cursor: pointer; font-weight: 600;}
+button.primary{background: var(--accent); color: #001018; border: none;}
+
+/* ------ FOOTER ------- */
+
+.footer{border-top: 1px solid var(--stroke); color: var(--muted);}
+.footer .container{padding: 18px 0; }
